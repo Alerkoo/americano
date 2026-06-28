@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Amerikano Okey Oyunu</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b3b35" />
+
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Amerikano" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+  <div class="layout">
+    <header class="hero">
+      <div class="hero-left">
+        <p class="mini">Başlangıç Prototipi</p>
+        <h1>Amerikano Okey</h1>
+        <p class="hero-text">
+          Daha güçlü görseller, tam Türkçe arayüz ve GitHub Pages’e uygun
+          çevrimdışı web oyun altyapısı.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <button id="newGameBtn" class="btn btn-primary">Yeni Oyun</button>
+        <a class="btn btn-soft" href="../index.html">Ana Sayfa</a>
+      </div>
+    </header>
+
+    <section class="info-grid">
+      <article class="panel mission-panel">
+        <div class="panel-top">
+          <div>
+            <p class="label">Mevcut Görev</p>
+            <h2 id="missionTitle">Yükleniyor...</h2>
+          </div>
+          <div class="round-box">
+            <span>El</span>
+            <strong id="roundNumber">1</strong>
+          </div>
+        </div>
+        <p id="missionDescription" class="muted">
+          Görev açıklaması burada görünecek.
+        </p>
+      </article>
+
+      <article class="panel status-panel">
+        <p class="label">Oyun Durumu</p>
+        <div class="status-row">
+          <div class="status-item">
+            <span>Kapalı Deste</span>
+            <strong id="drawCount">0</strong>
+          </div>
+          <div class="status-item">
+            <span>Sıra</span>
+            <strong id="currentTurn">Sen</strong>
+          </div>
+          <div class="status-item">
+            <span>Seçili Taş</span>
+            <strong id="selectedInfo">Yok</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="table-grid">
+      <article class="panel stack-panel">
+        <p class="label">Kapalı Deste</p>
+        <div class="deck-visual">🀫</div>
+        <button id="drawBtn" class="btn btn-primary">Taş Çek</button>
+        <small>Desteden 1 taş çek.</small>
+      </article>
+
+      <article class="panel stack-panel">
+        <p class="label">Açık Taş</p>
+        <div id="topDiscardHolder" class="discard-holder">
+          <div id="topDiscard" class="tile empty-tile">Boş</div>
+        </div>
+        <button id="takeDiscardBtn" class="btn btn-soft">Açık Taşı Al</button>
+        <small>Bir önceki atılan taşı al.</small>
+      </article>
+
+      <article class="panel log-panel">
+        <div class="log-head">
+          <div>
+            <p class="label">Oyun Kayıtları</p>
+            <h3>Son Hamleler</h3>
+          </div>
+          <button id="clearLogBtn" class="chip-btn">Temizle</button>
+        </div>
+        <div id="gameLog" class="game-log">Yeni oyun başlatın.</div>
+      </article>
+    </section>
+
+    <section class="players-grid">
+      <article class="player-card active-player">
+        <p class="label">Oyuncu</p>
+        <h3>Sen</h3>
+        <div class="player-stats">
+          <span id="humanTileCount">0 taş</span>
+          <span id="humanOpenState">Açılmadı</span>
+        </div>
+      </article>
+
+      <article class="player-card">
+        <p class="label">Bot 1</p>
+        <h3>Rakip 1</h3>
+        <div class="player-stats">
+          <span id="bot1Count">0 taş</span>
+          <span id="bot1OpenState">Açılmadı</span>
+        </div>
+      </article>
+
+      <article class="player-card">
+        <p class="label">Bot 2</p>
+        <h3>Rakip 2</h3>
+        <div class="player-stats">
+          <span id="bot2Count">0 taş</span>
+          <span id="bot2OpenState">Açılmadı</span>
+        </div>
+      </article>
+
+      <article class="player-card">
+        <p class="label">Bot 3</p>
+        <h3>Rakip 3</h3>
+        <div class="player-stats">
+          <span id="bot3Count">0 taş</span>
+          <span id="bot3OpenState">Açılmadı</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel hand-panel">
+      <div class="hand-head">
+        <div>
+          <p class="label">Elindeki Taşlar</p>
+          <h2>Atmak için bir taş seç</h2>
+        </div>
+        <div class="hand-controls">
+          <button id="sortBtn" class="btn btn-soft">Sırala</button>
+          <button id="checkMissionBtn" class="btn btn-soft">Görevi Kontrol Et</button>
+          <button id="discardBtn" class="btn btn-primary" disabled>Seçili Taşı At</button>
+        </div>
+      </div>
+
+      <div id="hand" class="hand"></div>
+    </section>
+
+    <section class="panel help-panel">
+      <div class="help-grid">
+        <div>
+          <p class="label">Kısa Kurallar</p>
+          <p class="muted">
+            <strong>KÜT/PER</strong> = aynı sayı, farklı renkler. <strong>SERİ</strong> = aynı renk,
+            ardışık sayılar. <strong>JOKER</strong> = eksik taşı tamamlar.
+          </p>
+        </div>
+        <div>
+          <p class="label">Not</p>
+          <p class="muted">
+            Bu sürüm bir başlangıç prototipidir. Taş dağıtma, çekme, atma, bot turu ve görev
+            kontrolü altyapısı hazırdır.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+</body>
+</html>

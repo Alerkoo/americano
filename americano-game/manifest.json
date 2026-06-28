@@ -1,0 +1,21 @@
+{
+  "name": "Amerikano Okey",
+  "short_name": "Amerikano",
+  "start_url": "/americano-game/",
+  "display": "standalone",
+  "background_color": "#0b3b35",
+  "theme_color": "#0b3b35",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/americano-game/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/americano-game/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
